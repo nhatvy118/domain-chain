@@ -1,0 +1,133 @@
+services:
+  validator1:
+    image: hyperledger/besu:25.3.0
+    container_name: besu-sidechain-validator1
+    hostname: validator1
+    ports:
+      - "18545:8545"
+      - "40303:30303"
+      - "19545:9545"
+    volumes:
+      - ./genesis:/config
+      - ./validator-keys:/keys
+      - ./data/validator1:/data
+    networks:
+      besu-sidechain:
+        ipv4_address: 172.29.0.11
+    command: >
+      --genesis-file=/config/genesis.json
+      --static-nodes-file=/config/static-nodes.json
+      --discovery-enabled=false
+      --data-path=/data
+      --node-private-key-file=/keys/validator1.key
+      --rpc-http-enabled
+      --rpc-http-host=0.0.0.0
+      --rpc-http-port=8545
+      --rpc-http-cors-origins="*"
+      --host-allowlist="*"
+      --p2p-enabled=true
+      --p2p-host=0.0.0.0
+      --p2p-port=30303
+      --logging=INFO
+
+  validator2:
+    image: hyperledger/besu:25.3.0
+    container_name: besu-sidechain-validator2
+    hostname: validator2
+    ports:
+      - "18546:8545"
+      - "40304:30303"
+      - "19546:9545"
+    volumes:
+      - ./genesis:/config
+      - ./validator-keys:/keys
+      - ./data/validator2:/data
+    networks:
+      besu-sidechain:
+        ipv4_address: 172.29.0.12
+    command: >
+      --genesis-file=/config/genesis.json
+      --static-nodes-file=/config/static-nodes.json
+      --discovery-enabled=false
+      --data-path=/data
+      --node-private-key-file=/keys/validator2.key
+      --rpc-http-enabled
+      --rpc-http-host=0.0.0.0
+      --rpc-http-port=8545
+      --rpc-http-cors-origins="*"
+      --host-allowlist="*"
+      --p2p-enabled=true
+      --p2p-host=0.0.0.0
+      --p2p-port=30303
+      --logging=INFO
+
+  validator3:
+    image: hyperledger/besu:25.3.0
+    container_name: besu-sidechain-validator3
+    hostname: validator3
+    ports:
+      - "18547:8545"
+      - "40305:30303"
+      - "19547:9545"
+    volumes:
+      - ./genesis:/config
+      - ./validator-keys:/keys
+      - ./data/validator3:/data
+    networks:
+      besu-sidechain:
+        ipv4_address: 172.29.0.13
+    command: >
+      --genesis-file=/config/genesis.json
+      --static-nodes-file=/config/static-nodes.json
+      --discovery-enabled=false
+      --data-path=/data
+      --node-private-key-file=/keys/validator3.key
+      --rpc-http-enabled
+      --rpc-http-host=0.0.0.0
+      --rpc-http-port=8545
+      --rpc-http-cors-origins="*"
+      --host-allowlist="*"
+      --p2p-enabled=true
+      --p2p-host=0.0.0.0
+      --p2p-port=30303
+      --logging=INFO
+
+  validator4:
+    image: hyperledger/besu:25.3.0
+    container_name: besu-sidechain-validator4
+    hostname: validator4
+    ports:
+      - "18548:8545"
+      - "40306:30303"
+      - "19548:9545"
+    volumes:
+      - ./genesis:/config
+      - ./validator-keys:/keys
+      - ./data/validator4:/data
+    networks:
+      besu-sidechain:
+        ipv4_address: 172.29.0.14
+    command: >
+      --genesis-file=/config/genesis.json
+      --static-nodes-file=/config/static-nodes.json
+      --discovery-enabled=false
+      --data-path=/data
+      --node-private-key-file=/keys/validator4.key
+      --rpc-http-enabled
+      --rpc-http-host=0.0.0.0
+      --rpc-http-port=8545
+      --rpc-http-cors-origins="*"
+      --host-allowlist="*"
+      --p2p-enabled=true
+      --p2p-host=0.0.0.0
+      --p2p-port=30303
+      --logging=INFO
+
+networks:
+  besu-sidechain:
+    name: besu-sidechain
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.29.0.0/16
+          gateway: 172.29.0.1
